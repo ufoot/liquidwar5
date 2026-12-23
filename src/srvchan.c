@@ -84,6 +84,8 @@ static char *ACCEPTED_VERSIONS[] = { "5.6.3",
 /*==================================================================*/
 
 static void reset (LW_SRVCHAN * chan);
+static int is_authenticated (LW_SRVCHAN * chan);
+static int count_active_teams (LW_SRVCHAN * chan);
 static int handle_team (LW_SRVCHAN * chan, LW_NETMESS * mess,
                         int *free_teams);
 static int handle_ready (LW_SRVCHAN * chan, LW_NETMESS * mess);
@@ -103,6 +105,37 @@ static int handle_sendconfig (LW_SRVCHAN * chan, LW_NETMESS * mess,
                               LW_NETCONF * config);
 static int handle_recvconfig (LW_SRVCHAN * chan, LW_NETMESS * mess,
                               LW_NETCONF * config);
+
+/*------------------------------------------------------------------*/
+/*
+ * Returns true if the client sent correct program, version and password
+ */
+static int
+is_authenticated (LW_SRVCHAN * chan)
+{
+  return chan->program_ok && chan->version_ok && chan->password_ok;
+}
+
+/*------------------------------------------------------------------*/
+/*
+ * Returns the number of teams reserved by the client
+ */
+static int
+count_active_teams (LW_SRVCHAN * chan)
+{
+  int i;
+  int result = 0;
+
+  for (i = 0; i < NB_TEAMS; ++i)
+    {
+      if (chan->team[i].active)
+        {
+          result++;
+        }
+    }
+
+  return result;
+}
 
 /*------------------------------------------------------------------*/
 /*
@@ -383,6 +416,16 @@ handle_team (LW_SRVCHAN * chan, LW_NETMESS * mess, int *free_teams)
                   chan->team[i].active = 1;
 
                   chan->team[i].control_type = atoi (mess->argv[1]);
+                  /*
+                   * Only human (1) and cpu (2) make sense for a team
+                   * that plays, see CONFIG_CONTROL_TYPE_* in config.h.
+                   * This value is forwarded to the other clients.
+                   */
+                  if (chan->team[i].control_type < 1
+                      || chan->team[i].control_type > 2)
+                    {
+                      chan->team[i].control_type = 1;
+                    }
                   strncpy (chan->team[i].name, mess->argv[2], NAME_SIZE);
                   chan->team[i].name[NAME_SIZE] = '\0';
 
@@ -772,7 +815,10 @@ handle_recvmap (LW_SRVCHAN * chan, LW_NETMESS * mess, void *map)
 
   LW_MACRO_NOP (mess);
 
-  result = lw_netmap_send (&(chan->sock), map);
+  if (map != NULL)
+    {
+      result = lw_netmap_send (&(chan->sock), map);
+    }
 
   /*
    * Now we send feedback on the network
@@ -801,6 +847,10 @@ handle_sendconfig (LW_SRVCHAN * chan, LW_NETMESS * mess, LW_NETCONF * config)
   LW_MACRO_NOP (mess);
 
   result = lw_netconf_recv (&(chan->sock), config);
+  /*
+   * The config is forwarded to all clients, clamp it to sane values
+   */
+  lw_netconf_check (config);
 
   /*
    * Now we send feedback on the network
@@ -969,16 +1019,46 @@ lw_srvchan_wait_teams (LW_SRVCHAN * chan, int *free_teams,
                                                          &free_received);
                       break;
                     case LW_NETMESS_CODE_TEAM:
-                      ret_mess = handle_team (chan, mess, free_teams);
+                      /*
+                       * TEAM, SENDMAP and SENDCONFIG change the server
+                       * state (and SENDMAP allocates memory), so they are
+                       * only accepted once the client has been
+                       * authenticated.
+                       */
+                      if (is_authenticated (chan))
+                        {
+                          ret_mess = handle_team (chan, mess, free_teams);
+                        }
+                      else
+                        {
+                          ret_mess =
+                            lw_srvchan_handle_unknown (chan->sock, mess);
+                        }
                       break;
                     case LW_NETMESS_CODE_READY:
                       ret_mess = handle_ready (chan, mess);
                       break;
                     case LW_NETMESS_CODE_SENDMAP:
-                      ret_mess = handle_sendmap (chan, mess, map);
+                      if (is_authenticated (chan))
+                        {
+                          ret_mess = handle_sendmap (chan, mess, map);
+                        }
+                      else
+                        {
+                          ret_mess =
+                            lw_srvchan_handle_unknown (chan->sock, mess);
+                        }
                       break;
                     case LW_NETMESS_CODE_SENDCONFIG:
-                      ret_mess = handle_sendconfig (chan, mess, config);
+                      if (is_authenticated (chan))
+                        {
+                          ret_mess = handle_sendconfig (chan, mess, config);
+                        }
+                      else
+                        {
+                          ret_mess =
+                            lw_srvchan_handle_unknown (chan->sock, mess);
+                        }
                       break;
                     case LW_NETMESS_CODE_QUIT:
                       ret_mess = lw_srvchan_handle_quit (chan->sock, mess,
@@ -986,7 +1066,7 @@ lw_srvchan_wait_teams (LW_SRVCHAN * chan, int *free_teams,
                                                          (chan->normal_quit));
                       break;
                     default:
-                      ret_mess = lw_srvchan_handle_unknown (sock, mess);
+                      ret_mess = lw_srvchan_handle_unknown (chan->sock, mess);
                       break;
                     }
 
@@ -1011,8 +1091,13 @@ lw_srvchan_wait_teams (LW_SRVCHAN * chan, int *free_teams,
             }
         }
 
-      if (chan->program_ok &&
-          chan->version_ok && chan->password_ok && chan->ready_ok && ret_mess)
+      /*
+       * A client which did not reserve any team is refused: it would
+       * use a channel slot without bringing any player, and accepting
+       * more than NB_TEAMS such clients would overflow the channel array.
+       */
+      if (is_authenticated (chan) && chan->ready_ok && ret_mess
+          && count_active_teams (chan) > 0)
         {
           result = 1;
 
@@ -1043,6 +1128,16 @@ lw_srvchan_wait_teams (LW_SRVCHAN * chan, int *free_teams,
               lw_sock_send_str (&(chan->sock), LW_NETMESS_TEXT_ERR);
             }
           lw_sock_close (&(chan->sock));
+
+          /*
+           * The client might have uploaded a map before being rejected,
+           * free it now or it would leak.
+           */
+          if ((*map) != NULL)
+            {
+              free (*map);
+              (*map) = NULL;
+            }
 
           log_print_str ("Client \"");
           log_print_str (chan->ip);

@@ -272,7 +272,7 @@ lw_httputil_text_to_urlparam (char *urlparam, char *text, int size)
         {
           if (j < size - 2)
             {
-              LW_MACRO_SPRINTF1 (buffer, "%X", c);
+              LW_MACRO_SPRINTF1 (buffer, "%02X", c);
               urlparam[j] = '%';
               urlparam[j + 1] = buffer[0];
               urlparam[j + 2] = buffer[1];

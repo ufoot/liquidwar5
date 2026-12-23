@@ -54,6 +54,10 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#ifdef UNIX
+#include <unistd.h>
+#endif
 #include <allegro.h>
 
 #include "random.h"
@@ -125,19 +129,58 @@ generate_bitmap ()
 
   int size;
   int ok = 0;
+#ifdef UNIX
+  char tmp_dir[LW_STARTUP_MAX_PATH_LENGTH];
+  const char *tmp_base;
+  int tmp_dir_ok = 0;
+#endif
 
   size = random () % 6;
 
+#ifdef UNIX
+  /*
+   * Use a private directory created with mkdtemp, a predictable name
+   * in a world-writable directory could be hijacked (symlink attack)
+   * by another local user.
+   */
+  tmp_base = getenv ("TMPDIR");
+  if (tmp_base == NULL || tmp_base[0] == '\0')
+    {
+      tmp_base = "/tmp";
+    }
+  LW_MACRO_SPRINTF1 (tmp_dir, "%s/liquidwar5-XXXXXX", tmp_base);
+  if (mkdtemp (tmp_dir) != NULL)
+    {
+      tmp_dir_ok = 1;
+    }
+  LW_MACRO_SPRINTF1 (filename, "%s/map.bmp", tmp_dir);
+  /*
+   * Paths are single-quoted for the shell, refuse paths which
+   * contain a single quote.
+   */
+  LW_MACRO_SPRINTF4 (command,
+                     "'%s' --out '%s' --size %d%s",
+                     STARTUP_GEN_PATH, filename, size, LW_RANDOM_COMMAND_END);
+#else
   LW_MACRO_SPRINTF1 (filename, "%s.bmp", tmpnam (NULL));
   LW_MACRO_SPRINTF4 (command,
                      "%s --out %s --size %d%s",
                      STARTUP_GEN_PATH, filename, size, LW_RANDOM_COMMAND_END);
+#endif
 
   log_print_str ("Generating random map with command: \"");
   log_print_str (command);
   log_print_str ("\"");
 
+#ifdef UNIX
+  if (tmp_dir_ok && strchr (STARTUP_GEN_PATH, '\'') == NULL
+      && strchr (filename, '\'') == NULL)
+    {
+      ok = lw_exec2_run (STARTUP_GEN_PATH, command);
+    }
+#else
   ok = lw_exec2_run (STARTUP_GEN_PATH, command);
+#endif
 #ifdef WIN32
   {
     /*
@@ -180,6 +223,13 @@ generate_bitmap ()
         delete_file (filename);
       }
   }
+#endif
+
+#ifdef UNIX
+  if (tmp_dir_ok)
+    {
+      rmdir (tmp_dir);
+    }
 #endif
 
   return bmp;

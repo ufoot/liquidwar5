@@ -77,7 +77,7 @@ typedef struct
   int sock;
   char ip[LW_SOCK_IP_SIZE];
   int port;
-  int *thread_running;
+  volatile int *thread_running;
   char password[PASSWORD_SIZE + 1];
 }
 LW_SRVCONT_REJECT_DATA;
@@ -394,7 +394,13 @@ lw_srvcont_wait_teams (LW_SRVCONT * cont,
               display_waiting_for = 0;
             }
 
-          if (lw_srvchan_wait_teams (&(cont->chan[cont->nb_chans]),
+          /*
+           * Never accept more channels than the array can hold,
+           * each accepted channel brings at least one team so this
+           * should not happen, but we double-check.
+           */
+          if (cont->nb_chans < NB_TEAMS &&
+              lw_srvchan_wait_teams (&(cont->chan[cont->nb_chans]),
                                      &free_teams,
                                      cont->sock,
                                      &(cont->chan[cont->nb_chans].map),
@@ -981,7 +987,7 @@ reject_new_clients (LW_SRVCONT * cont, char *password)
 {
   int result = 0;
   static LW_SRVCONT_REJECT_DATA data;
-  static int thread_running = 0;
+  static volatile int thread_running = 0;
 
   /*
    * If there's already a thread answering to a client, we do nothing,

@@ -192,6 +192,15 @@ set_bigdata_size (void)
         bigd = LW_STARTUP_MEM_MAX;
       STARTUP_BIG_DATA = bigd;
     }
+
+  /*
+   * Other options (-nice, -safe) may have set a larger value, clamp
+   * it in all cases, the size in bytes must fit in an int.
+   */
+  if (STARTUP_BIG_DATA < 1)
+    STARTUP_BIG_DATA = 1;
+  if (STARTUP_BIG_DATA > LW_STARTUP_MEM_MAX)
+    STARTUP_BIG_DATA = LW_STARTUP_MEM_MAX;
 }
 
 /*------------------------------------------------------------------*/

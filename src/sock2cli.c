@@ -140,10 +140,11 @@ lw_sock_recv_str (int *sock, char *str)
   limit_ticker = get_ticker () + LW_SOCK2CLI_TIMEOUT_MSEC;
   while (limit_ticker > get_ticker () && !result && *sock >= 0)
     {
-      if (lw_sock_recv_str_ex (sock, str))
-        {
-          result = 1;
-        }
+      /*
+       * Keep -1 (socket closed) distinct from 1 (data received),
+       * callers rely on it to detect dead connections.
+       */
+      result = lw_sock_recv_str_ex (sock, str);
     }
 
   return result;

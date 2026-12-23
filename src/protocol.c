@@ -294,12 +294,27 @@ lw_protocol_ask_who (int *sock, int num, LW_WHO * who)
                 case LW_NETMESS_CODE_LOCAL:
                   if (netmess->argc == 3)
                     {
-                      who->active = 1;
                       who->server_id = atoi (netmess->argv[0]);
                       who->control_type = atoi (netmess->argv[1]);
                       strncpy (who->name, netmess->argv[2], NAME_SIZE);
                       who->name[NAME_SIZE] = '\0';
-                      result = 1;
+                      /*
+                       * server_id is used as an array index later on,
+                       * never trust what comes from the network.
+                       */
+                      if (who->server_id >= 0 && who->server_id < NB_TEAMS
+                          && (who->control_type == CONFIG_CONTROL_TYPE_HUMAN
+                              || who->control_type ==
+                              CONFIG_CONTROL_TYPE_CPU))
+                        {
+                          who->active = 1;
+                          result = 1;
+                        }
+                      else
+                        {
+                          who->server_id = -1;
+                          who->network = 0;
+                        }
                     }
                   break;
                 }

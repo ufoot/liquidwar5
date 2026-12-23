@@ -124,7 +124,8 @@ clean_buffer (char *buffer, int len)
 
   for (i = 0; i < len; ++i)
     {
-      if (!isalnum (buffer[i]) && buffer[i] != '-' && buffer[i] != '+')
+      if (!isalnum ((unsigned char) buffer[i]) && buffer[i] != '-'
+          && buffer[i] != '+')
         {
           buffer[i] = '.';
         }
@@ -204,8 +205,8 @@ lw_sock_send_str_ex (int *sock, char *str)
        * We put the string in a buffer, since we'll probably have
        * to modify it (cut if it's too long, add a tailing CR+LF).
        */
-      len = LW_SOCK_MESSAGE_SIZE - 3;
-      LW_MACRO_STRNCPY (buffer, str, len);
+      LW_MACRO_STRNCPY (buffer, str, LW_SOCK_MESSAGE_SIZE - 2);
+      len = strlen (buffer);
       buffer[len] = '\x0d';
       ++len;
       buffer[len] = '\x0a';
@@ -556,7 +557,7 @@ lw_sock_send_buffer_ex (int *sock, char *buffer, int len)
               if (result)
                 {
                   int safe_len = (len > 0 && len < LW_SOCK_MESSAGE_SIZE) ? len : LW_SOCK_MESSAGE_SIZE - 1;
-                  LW_MACRO_STRNCPY (trace, buffer, safe_len);
+                  memcpy (trace, buffer, safe_len);
                   trace[safe_len] = '\0';
                   log_print_int (sock_copy);
                   log_print_str (" > [");
@@ -671,7 +672,7 @@ lw_sock_recv_buffer_ex (int *sock, char *buffer, int len)
               if (result)
                 {
                   int safe_len = (len > 0 && len < LW_SOCK_MESSAGE_SIZE) ? len : LW_SOCK_MESSAGE_SIZE - 1;
-                  LW_MACRO_STRNCPY (trace, buffer, safe_len);
+                  memcpy (trace, buffer, safe_len);
                   trace[safe_len] = '\0';
                   log_print_int (sock_copy);
                   log_print_str (" < [");

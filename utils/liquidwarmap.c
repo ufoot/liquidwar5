@@ -346,15 +346,31 @@ convert_to_buffer (void)
 }
 
 /*-----------------------------------------------------------------*/
-void
-change_ext_to_txt (char *str)
+/*
+ * Replaces a 3 letter extension in place. Uses the last '.' (so that
+ * paths like "./foo.bmp" work) and does nothing if there's no 3+ letter
+ * extension, since the buffer can't be grown.
+ */
+static void
+change_ext (char *str, const char *new_ext)
 {
   char *ext;
 
-  ext = strchr (str, '.');
-  ext[1] = 't';
-  ext[2] = 'x';
-  ext[3] = 't';
+  ext = strrchr (str, '.');
+  if (ext != NULL && strchr (ext, '/') == NULL && strlen (ext) >= 4)
+    {
+      ext[1] = new_ext[0];
+      ext[2] = new_ext[1];
+      ext[3] = new_ext[2];
+      ext[4] = '\0';
+    }
+}
+
+/*-----------------------------------------------------------------*/
+void
+change_ext_to_txt (char *str)
+{
+  change_ext (str, "txt");
 }
 
 /*-----------------------------------------------------------------*/
@@ -368,7 +384,7 @@ update_system_name (char *str)
   /*
    * No extension we just use the file name
    */
-  strncpy (SYSTEM_NAME, str, sizeof (SYSTEM_NAME));
+  strncpy (SYSTEM_NAME, str, sizeof (SYSTEM_NAME) - 1);
   search = strchr (SYSTEM_NAME, '.');
   if (search)
     {
@@ -392,7 +408,13 @@ update_readable_name (char *str)
        * If there's a corresponding .txt file, we open it and interpret
        * it as the name of the map
        */
-      fread (READABLE_NAME, sizeof (READABLE_NAME), 1, f);
+      /*
+       * Keep the last byte for the terminating '\0'
+       */
+      if (fread (READABLE_NAME, 1, sizeof (READABLE_NAME) - 1, f) == 0)
+        {
+          READABLE_NAME[0] = '\0';
+        }
       fclose (f);
       /*
        * Now we get rid of all the lines following the first one
@@ -413,7 +435,7 @@ update_readable_name (char *str)
       /*
        * No .txt file we just use the file name
        */
-      strncpy (READABLE_NAME, str, sizeof (READABLE_NAME));
+      strncpy (READABLE_NAME, str, sizeof (READABLE_NAME) - 1);
       search = strchr (READABLE_NAME, '.');
       if (search)
         {
@@ -430,12 +452,7 @@ update_readable_name (char *str)
 void
 change_ext_to_map (char *str)
 {
-  char *ext;
-
-  ext = strchr (str, '.');
-  ext[1] = 'm';
-  ext[2] = 'a';
-  ext[3] = 'p';
+  change_ext (str, "map");
 }
 
 /*-----------------------------------------------------------------*/

@@ -244,7 +244,8 @@ parse_line (LW_WWWCLI_DATA * result, char **str)
 static void
 skip_space (char **str)
 {
-  while ((isspace (**str) || (**str) == '\r') && (**str) != '\n')
+  while ((isspace ((unsigned char) **str) || (**str) == '\r')
+         && (**str) != '\n')
     {
       ++(*str);
     }
@@ -317,12 +318,18 @@ read_int (int *result, char **str)
 
   skip_space (str);
 
-  while (isdigit (c = (**str)))
+  while (isdigit ((unsigned char) (c = (**str))))
     {
       ++(*str);
 
-      (*result) *= 10;
-      (*result) += c - '0';
+      /*
+       * Saturate instead of overflowing on absurd values
+       */
+      if ((*result) < 100000000)
+        {
+          (*result) *= 10;
+          (*result) += c - '0';
+        }
 
       ok = 1;
     }
