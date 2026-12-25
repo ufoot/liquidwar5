@@ -25,6 +25,9 @@ liquidwarmap
 liquidwartex
 *.dat
 /misc/docker/tables.sql
+doc/man/liquidwar.6
+doc/man/liquidwar.6.gz
+doc/man/liquidwar.man
 doc/tex/*.aux
 doc/tex/*.dvi
 doc/tex/*.log

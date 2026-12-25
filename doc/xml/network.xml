@@ -83,7 +83,7 @@ How many teams will connect to this server?
       </text>
       <code>
 Use "-2" to get rid of this question.
-Register on "www.ufoot.org/metaserver/" (y/n)?
+Register on "ufoot.org:8053/" (y/n)?
       </code>
       <text>
 	Now if we answer "y", then the server will automatically contact
@@ -271,7 +271,7 @@ docker run -p 8053:8053 ufoot/liquidwar-metaserver
 	Launch the server, and when you get the question:
       </text>
       <code>
-Register on "www.ufoot.org/metaserver/" (y/n)?
+Register on "ufoot.org:8053/" (y/n)?
       </code>
       <text>
 	answer "y".
