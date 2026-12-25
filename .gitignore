@@ -3,7 +3,6 @@ configure
 Makefile
 Dockerfile-build
 Dockerfile-server
-Dockerfile-metaserver
 config.log
 config.status
 index.html
@@ -24,7 +23,6 @@ liquidwarcol
 liquidwarmap
 liquidwartex
 *.dat
-/misc/docker/tables.sql
 doc/man/liquidwar.6
 doc/man/liquidwar.6.gz
 doc/man/liquidwar.man

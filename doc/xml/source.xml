@@ -952,9 +952,15 @@
 	asks for a list of servers.
       </text>
       <text>
-	The meta-server itself is just a set of simple PHP scripts
-	with a simple MySQL database. I chose PHP because my
-	provider allows execution of PHP pages, that's all.
+	The meta-server used to be a set of simple PHP scripts
+	with a simple MySQL database. It is now "liquidwar7meta",
+	a small Rust program shared with Liquid War 7, which keeps
+	the same protocol and page names (register.php3, list.php3,
+	register.txt.php, list.txt.php...). Its source code is in the
+	Liquid War 7 repository "https://gitlab.com/liberecofr/liquidwar7"
+	(rust/liquidwar7meta). It checks each registered server
+	(a TCP connection, then "PING", answered by "OK") and only
+	lists those which answer.
       </text>
       <text>
 	The protocol is *very* basic, and uses HTTP 1.0 for
