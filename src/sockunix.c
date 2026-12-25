@@ -284,6 +284,15 @@ lw_sock_connect (int *sock, char *ip, int port)
         }
     }
 
+  if (!result && (*sock) >= 0)
+    {
+      /*
+       * Don't leak the file descriptor when the connection fails
+       */
+      close (*sock);
+      (*sock) = -1;
+    }
+
   return result;
 }
 

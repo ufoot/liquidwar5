@@ -52,6 +52,8 @@
 /* includes                                                         */
 /*==================================================================*/
 
+#include <limits.h>
+
 #include "bigdata.h"
 #include "config.h"
 #include "map.h"
@@ -107,6 +109,14 @@ create_first_mesher (BITMAP * map)
 
   w = map->w;
   h = map->h;
+  if (w <= 0 || h <= 0 || h > INT_MAX / w
+      || (size_t) (h * w) > ((size_t) -1) / sizeof (MESHER))
+    {
+      /*
+       * Map too large, its size would overflow
+       */
+      return NULL;
+    }
   size = h * w;
   result = malloc_in_big_data_top (size * sizeof (MESHER));
   if (result != NULL)

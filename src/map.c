@@ -386,7 +386,12 @@ lw_map_archive_raw_bmp (BITMAP * bmp, PALETTE pal, const char *filename)
         {
           w = sub_bmp->w;
           h = sub_bmp->h;
-          if (check_if_playable (sub_bmp))
+          /*
+           * Width and height are stored as shorts in the raw map
+           * header, refuse anything larger.
+           */
+          if (w > 0 && h > 0 && w <= 32767 && h <= 32767
+              && check_if_playable (sub_bmp))
             {
               temp = malloc_in_big_data_bottom (w * h + 1);
               if (temp)
@@ -629,7 +634,7 @@ lw_map_create_textured (int num, int fg, int bg,
                   {
                     color =
                       getpixel (fg_tex, (x / zoom_factor_fg) % fg_w,
-                                (y / zoom_factor_bg) % fg_h);
+                                (y / zoom_factor_fg) % fg_h);
                   }
                 else
                   {

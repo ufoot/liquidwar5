@@ -145,14 +145,23 @@ malloc_big_data (void)
 
 /*------------------------------------------------------------------*/
 void *
-malloc_in_big_data_bottom (int size)
+malloc_in_big_data_bottom (size_t size)
 {
   char *ptr;
   int bottom, top, new_offset;
 
   bottom = BIG_DATA_TABLE[BIG_DATA_BOTTOM];
   top = BIG_DATA_TABLE[BIG_DATA_TOP];
-  new_offset = ((bottom + size + 15) / 16) * 16;
+
+  /*
+   * Refuse anything that can't fit, this also catches sizes which
+   * wrapped around when computed by the caller.
+   */
+  if (top < bottom || size > (size_t) (top - bottom))
+    {
+      return NULL;
+    }
+  new_offset = ((bottom + (int) size + 15) / 16) * 16;
   if (new_offset < top && BIG_DATA_BOTTOM < (BIG_DATA_TOP - 1))
     {
       ptr = BIG_DATA_PTR;
@@ -174,14 +183,23 @@ malloc_in_big_data_bottom (int size)
 
 /*------------------------------------------------------------------*/
 void *
-malloc_in_big_data_top (int size)
+malloc_in_big_data_top (size_t size)
 {
   char *ptr;
   int bottom, top, new_offset;
 
   bottom = BIG_DATA_TABLE[BIG_DATA_BOTTOM];
   top = BIG_DATA_TABLE[BIG_DATA_TOP];
-  new_offset = ((top - size) / 16) * 16;
+
+  /*
+   * Refuse anything that can't fit, this also catches sizes which
+   * wrapped around when computed by the caller.
+   */
+  if (top < bottom || size > (size_t) (top - bottom))
+    {
+      return NULL;
+    }
+  new_offset = ((top - (int) size) / 16) * 16;
   if (new_offset >= bottom && BIG_DATA_BOTTOM < (BIG_DATA_TOP - 1))
     {
       ptr = BIG_DATA_PTR;

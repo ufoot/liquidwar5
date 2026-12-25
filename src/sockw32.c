@@ -287,6 +287,15 @@ lw_sock_connect (int *sock, char *ip, int port)
         }
     }
 
+  if (!result && (*sock) >= 0)
+    {
+      /*
+       * Don't leak the socket when the connection fails
+       */
+      closesocket (*sock);
+      (*sock) = -1;
+    }
+
   return result;
 }
 

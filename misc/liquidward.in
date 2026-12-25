@@ -41,7 +41,7 @@
 #
 # Also keep in mind that running this script with its default options
 # will make the Liquid War server you run on your computer register
-# itself on the meta-server on www.ufoot.org. So people will be aware
+# itself on the meta-server on ufoot.org. So people will be aware
 # that you have a Liquid War server on your machine. While this is good
 # for people who try to automatically find other online fellows, 
 # you might find this behaviour somewhat intrusive. Change the $PRIVACY
@@ -70,7 +70,7 @@ STOP="start-stop-daemon --stop"
 NBPLAYERS=6
 
 # privacy policy:
-# public -> the server is listed on www.ufoot.org
+# public -> the server is listed on ufoot.org
 # private -> the server does not register itself
 # by default, it is public, but you might want to change this
 PRIVACY=public

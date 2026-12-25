@@ -631,15 +631,95 @@ save_config_options (void)
 }
 
 /*------------------------------------------------------------------*/
+/*
+ * Clamps an int to [MIN,MAX], values out of range are replaced by DEF.
+ * Config files can be edited by hand, and many of these values are
+ * used as array indexes, so they must never be trusted.
+ */
+#define LW_CONFIG_CLAMP(VAL,MIN,MAX,DEF) \
+  if ((VAL) < (MIN) || (VAL) > (MAX)) \
+    { \
+      (VAL) = (DEF); \
+    }
+
 void
 check_config_range (void)
 {
-  if (CONFIG_LEVEL_MAP > RAW_MAP_NUMBER - 1)
+  int i;
+
+  if (CONFIG_LEVEL_MAP < 0 || CONFIG_LEVEL_MAP > RAW_MAP_NUMBER - 1)
     CONFIG_LEVEL_MAP = (RAW_MAP_NUMBER - 1) / 2;
-  if (CONFIG_LEVEL_FG > RAW_TEXTURE_NUMBER + CHOOSE_COLOR_NUMBER - 1)
+  if (CONFIG_LEVEL_FG < 0
+      || CONFIG_LEVEL_FG > RAW_TEXTURE_NUMBER + CHOOSE_COLOR_NUMBER - 1)
     CONFIG_LEVEL_FG = CHOOSE_COLOR_WHITE;
-  if (CONFIG_LEVEL_BG > RAW_TEXTURE_NUMBER + CHOOSE_COLOR_NUMBER - 1)
+  if (CONFIG_LEVEL_BG < 0
+      || CONFIG_LEVEL_BG > RAW_TEXTURE_NUMBER + CHOOSE_COLOR_NUMBER - 1)
     CONFIG_LEVEL_BG = CHOOSE_COLOR_BLACK;
+
+  /*
+   * Graphics, ranges are the ones of the menu sliders
+   */
+  LW_CONFIG_CLAMP (CONFIG_GFX_GAME, 0, 4, 2);
+  LW_CONFIG_CLAMP (CONFIG_GFX_MENU, 0, 4, 2);
+  LW_CONFIG_CLAMP (CONFIG_FULLSCREEN, 0, 1, 0);
+  LW_CONFIG_CLAMP (CONFIG_VIEWPORT_SIZE, 0, 8, 6);
+  LW_CONFIG_CLAMP (CONFIG_BRIGHTNESS, 0, 18, 8);
+  LW_CONFIG_CLAMP (CONFIG_PAGE_FLIP, 0, 1, 0);
+  LW_CONFIG_CLAMP (CONFIG_WAVE_ON, 0, 1, 1);
+  for (i = 0; i < 4; ++i)
+    {
+      LW_CONFIG_CLAMP (CONFIG_WAVE_NUMBER[i], 0, 4, 2);
+      LW_CONFIG_CLAMP (CONFIG_WAVE_AMPLI[i], 0, 16, 8);
+      LW_CONFIG_CLAMP (CONFIG_WAVE_SPEED[i], 0, 16, 6 + i);
+    }
+  LW_CONFIG_CLAMP (CONFIG_FRAMES_PER_SEC_LIMIT, 0, 8, 6);
+  LW_CONFIG_CLAMP (CONFIG_ROUNDS_PER_SEC_LIMIT, 0, 8, 4);
+
+  /*
+   * Sound, volume tables have 17 entries
+   */
+  LW_CONFIG_CLAMP (CONFIG_SFX_VOLUME, 0, 16, 12);
+  LW_CONFIG_CLAMP (CONFIG_CLICK_VOLUME, 0, 16, 8);
+  LW_CONFIG_CLAMP (CONFIG_WATER_VOLUME_MENU, 0, 16, 6);
+  LW_CONFIG_CLAMP (CONFIG_WATER_VOLUME_GAME, 0, 16, 10);
+  LW_CONFIG_CLAMP (CONFIG_MUSIC_VOLUME, 0, 16, 12);
+
+  /*
+   * Teams and controls, keys are stored in [0-127], see
+   * wait_key_pressed() in keyboard.c, and there are 12 colors.
+   */
+  for (i = 0; i < NB_TEAMS; ++i)
+    {
+      LW_CONFIG_CLAMP (CONFIG_KEY_UP[i], 0, 127, 0);
+      LW_CONFIG_CLAMP (CONFIG_KEY_LEFT[i], 0, 127, 0);
+      LW_CONFIG_CLAMP (CONFIG_KEY_DOWN[i], 0, 127, 0);
+      LW_CONFIG_CLAMP (CONFIG_KEY_RIGHT[i], 0, 127, 0);
+      LW_CONFIG_CLAMP (CONFIG_TEAM_COLOR[i], 0, 11, (2 * i) % 12);
+      LW_CONFIG_CLAMP (CONFIG_CONTROL_TYPE[i],
+                       CONFIG_CONTROL_TYPE_OFF, CONFIG_CONTROL_TYPE_CPU,
+                       CONFIG_CONTROL_TYPE_OFF);
+    }
+  LW_CONFIG_CLAMP (CONFIG_MOUSE_GAP, 0, 8, 4);
+  LW_CONFIG_CLAMP (CONFIG_JOYSTICK_ON, 0, 3, 1);
+  LW_CONFIG_CLAMP (CONFIG_INFO_BAR, 0, 7, 1);
+  LW_CONFIG_CLAMP (CONFIG_LANGUAGE, LW_LANG_LANGUAGE_AUTO,
+                   LW_LANG_NB_LANGUAGES - 1, LW_LANG_LANGUAGE_AUTO);
+  LW_CONFIG_CLAMP (CONFIG_SERVER_PORT, 1, 65535, LW_SERVER_DEFAULT_PORT);
+
+  /*
+   * Rules, same ranges as in lw_netconf_check
+   */
+  LW_CONFIG_CLAMP (CONFIG_CURSOR_INCREASE_SPEED, 0, 2, 0);
+  LW_CONFIG_CLAMP (CONFIG_FIGHTER_ATTACK, 0, 16, 8);
+  LW_CONFIG_CLAMP (CONFIG_FIGHTER_DEFENSE, 0, 16, 8);
+  LW_CONFIG_CLAMP (CONFIG_FIGHTER_NEW_HEALTH, 0, 16, 8);
+  LW_CONFIG_CLAMP (CONFIG_NUMBER_INFLUENCE, 0, 16, 8);
+  LW_CONFIG_CLAMP (CONFIG_FIGHTER_NUMBER, 0, 32, 16);
+  LW_CONFIG_CLAMP (CONFIG_GAME_TIME, 0, 16, 8);
+  LW_CONFIG_CLAMP (CONFIG_CPU_ADVANTAGE, 0, 4, 0);
+  LW_CONFIG_CLAMP (CONFIG_CPU_VS_HUMAN, 0, 2, CONFIG_CPU_VS_HUMAN_RANDOM);
+  LW_CONFIG_CLAMP (CONFIG_ASM_ALGORITHM, 0, 1, 1);
+  LW_CONFIG_CLAMP (CONFIG_MIN_MAP_RES, 0, 8, 4);
 
   lw_netconf_check (&LW_CONFIG_CURRENT_RULES);
 }

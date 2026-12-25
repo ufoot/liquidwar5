@@ -91,9 +91,9 @@ typedef struct
   int sock;
   char address[LW_SOCK_IP_SIZE];
   int port;
-  int allow_exit;
-  int done;
-  int result;
+  volatile int allow_exit;
+  volatile int done;
+  volatile int result;
 }
 LW_PING_TRY_DATA;
 
@@ -168,7 +168,7 @@ try_server_callback (void *arg)
   int start_time;
   int global_start_time;
   int delay[LW_PING_NB_RETRIES];
-  int i, n, sum;
+  int i, j, n, sum;
 
   try_data = (LW_PING_TRY_DATA *) arg;
 
@@ -203,9 +203,9 @@ try_server_callback (void *arg)
            * We calculate an average ping from all the values we have
            */
           sum = 0;
-          for (i = 0; i < n; ++i)
+          for (j = 0; j < n; ++j)
             {
-              sum += delay[i];
+              sum += delay[j];
             }
           if (n > 0)
             {

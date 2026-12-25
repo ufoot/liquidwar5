@@ -290,7 +290,11 @@ lw_texture_archive_raw (const char *filename)
     {
       w = bmp->w;
       h = bmp->h;
-      if (w > 0 && h > 0)
+      /*
+       * Width and height are stored as shorts in the raw texture
+       * header, refuse anything larger.
+       */
+      if (w > 0 && h > 0 && w <= 32767 && h <= 32767)
         {
           temp = malloc (size =
                          2 * sizeof (short)

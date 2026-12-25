@@ -66,6 +66,13 @@
 
 #define LW_NETMAP_CHUNK_SIZE 64
 
+/*
+ * Upper limits for maps received from the network. The data comes
+ * from a remote peer so it can't be trusted: a map is RLE encoded,
+ * its size can't exceed w*h+1, and we refuse anything insane.
+ */
+#define LW_NETMAP_MAX_SIZE (64 * 1024 * 1024)
+
 /*==================================================================*/
 /* types                                                            */
 /*==================================================================*/
@@ -165,7 +172,9 @@ lw_netmap_recv (int *sock, void **netmap)
               /*
                * A map under 3 bytes is reasonably not a "real" map...
                */
-              if (size >= 10)
+              if (size >= 10 && size <= LW_NETMAP_MAX_SIZE
+                  && w > 0 && h > 0
+                  && size <= ((int) w) * ((int) h) + 1)
                 {
                   ptr =
                     malloc (size + 8 + LW_MAP_SYSTEM_NAME_SIZE +
@@ -203,6 +212,15 @@ lw_netmap_recv (int *sock, void **netmap)
                 }
             }
         }
+    }
+
+  if (!result && ptr != NULL)
+    {
+      /*
+       * Never keep a partially received map around
+       */
+      free (ptr);
+      ptr = NULL;
     }
 
   (*netmap) = (void *) ptr;

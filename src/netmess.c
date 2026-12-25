@@ -92,7 +92,7 @@ eat_space (char **message)
 {
   int result = 0;
 
-  while (isspace (**message))
+  while (isspace ((unsigned char) **message))
     {
       result++;
       ++(*message);
@@ -155,13 +155,20 @@ read_word (char **message)
 
       len = (*message) - begin;
 
-      ++(*message);
+      /*
+       * Only skip the closing quote if there is one, never go
+       * past the terminating '\0'.
+       */
+      if ((**message) == quote_char)
+        {
+          ++(*message);
+        }
     }
   else
     {
       begin = *message;
 
-      while ((!isspace (**message)) && (**message) != ','
+      while ((!isspace ((unsigned char) **message)) && (**message) != ','
              && (**message) != '\0')
         {
           ++(*message);
@@ -388,8 +395,13 @@ get_argv (char *message, int argc)
                 }
             }
         }
-      if (i != argc)
+      if (i != argc && result != NULL)
         {
+          while (i > 0)
+            {
+              --i;
+              free (result[i]);
+            }
           free (result);
           result = NULL;
         }
@@ -418,6 +430,14 @@ lw_netmess_read (char *message)
       result->code = get_code (&message);
       result->argc = get_argc (message);
       result->argv = get_argv (message, result->argc);
+      if (result->argv == NULL)
+        {
+          /*
+           * Parsing failed (or out of memory), make sure no handler
+           * ever dereferences a NULL argv.
+           */
+          result->argc = 0;
+        }
     }
 
   return result;
@@ -446,6 +466,7 @@ lw_netmess_free (LW_NETMESS * ptr)
               free (ptr->argv);
             }
         }
+      free (ptr);
     }
 }
 

@@ -146,7 +146,7 @@ read_sfx_dat (DATAFILE * df)
    * will prevent the game from segfaulting if we use it with
    * an outdated or too recent datafile
    */
-  for (i = 0; i < SAMPLE_SFX_NUMBER && df[i].type != DAT_END; ++i)
+  for (i = 0; i < SAMPLE_SFX_NUMBER; ++i)
     {
       list[i] = df[0].dat;
     }
@@ -248,7 +248,7 @@ read_back_dat (DATAFILE * df)
     GLOBAL_PALETTE[i + 18] = BACK_PALETTE[i];
 
   for (x = 0; x < BACK_IMAGE->w; ++x)
-    for (y = 0; y < BACK_IMAGE->w; ++y)
+    for (y = 0; y < BACK_IMAGE->h; ++y)
       {
         putpixel (BACK_IMAGE, x, y, getpixel (BACK_IMAGE, x, y) + 18);
       }
@@ -442,6 +442,17 @@ load_custom_texture_callback (const char *file, int mode, void *unused)
   LW_MACRO_NOP (mode);
   LW_MACRO_NOP (unused);
 
+  if (RAW_TEXTURE_NUMBER >= RAW_TEXTURE_MAX_NUMBER)
+    {
+      /*
+       * The array is full, stop scanning the directory (a non-zero
+       * return value stops for_each_file_ex)
+       */
+      log_print_str ("!");
+      log_flush ();
+      return 1;
+    }
+
   if ((pointeur = lw_texture_archive_raw (file)) != NULL)
     {
       RAW_TEXTURE[RAW_TEXTURE_NUMBER++] = pointeur;
@@ -485,6 +496,17 @@ load_custom_map_callback (const char *file, int mode, void *unused)
   LW_MACRO_NOP (mode);
   LW_MACRO_NOP (unused);
 
+  if (RAW_MAP_NUMBER >= RAW_MAP_MAX_NUMBER)
+    {
+      /*
+       * The array is full, stop scanning the directory (a non-zero
+       * return value stops for_each_file_ex)
+       */
+      log_print_str ("!");
+      log_flush ();
+      return 1;
+    }
+
   if ((pointeur = lw_map_archive_raw (file)) != NULL)
     {
       RAW_MAP[RAW_MAP_NUMBER++] = pointeur;
@@ -526,6 +548,17 @@ load_custom_music_callback (const char *file, int mode, void *unused)
 
   LW_MACRO_NOP (mode);
   LW_MACRO_NOP (unused);
+
+  if (MIDI_MUSIC_NUMBER >= MIDI_MUSIC_MAX_NUMBER)
+    {
+      /*
+       * The array is full, stop scanning the directory (a non-zero
+       * return value stops for_each_file_ex)
+       */
+      log_print_str ("!");
+      log_flush ();
+      return 1;
+    }
 
   if ((pointeur = load_midi (file)) != NULL)
     {

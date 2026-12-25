@@ -1,3 +1,27 @@
+2026-12-23  Christian Mauduit (ufoot@ufoot.org)
+
+	* Security & stability audit, fixed many potential crashes.
+
+	* Fixed server stack overflow when clients connect without teams.
+
+	* Server only accepts teams, maps and config from authenticated
+	clients, and validates received maps and config.
+
+	* Clients validate team info sent by the server.
+
+	* Fixed network messages padded to 999 bytes, which could break
+	metaserver registration and listing.
+
+	* Fixed memory leaks, out-of-bounds reads and file descriptor
+	leaks in network code.
+
+	* Range-check all config file values.
+
+	* Limit number of custom maps, textures and musics, and reject
+	oversized images.
+
+	* Random map generation uses a private temporary directory.
+
 2025-11-10  Christian Mauduit (ufoot@ufoot.org)
 
 	* Bump version to 5.6.7 to avoid confusion.

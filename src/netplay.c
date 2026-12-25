@@ -94,10 +94,10 @@ typedef struct
   int sock;
   char address[LW_SOCK_IP_SIZE];
   int port;
-  int running;
-  int allow_exit;
+  volatile int running;
+  volatile int allow_exit;
   int free_data;
-  int result;
+  volatile int result;
 }
 LW_NETPLAY_CONNECT_DATA;
 
