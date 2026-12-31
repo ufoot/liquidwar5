@@ -9,6 +9,11 @@ You control an army of liquid and have to try and eat your
 opponents. A single player mode is available, but the game is
 definitely designed to be multiplayer, and has network support.
 
+**This is Liquid War 5, the classic. The latest version is
+[Liquid War 7](https://ufoot.org/liquidwar/v7)**, a complete rewrite which
+also runs on phones and in browsers
+([source code](https://gitlab.com/liberecofr/liquidwar7)).
+
 * Liquid War homepage : https://ufoot.org/liquidwar/v5
 * Contact author      : ufoot@ufoot.org
 
@@ -36,16 +41,19 @@ Since 2005, [Liquid War 6](https://www.gnu.org/software/liquidwar6)
 has been released, trying to get a better interfaces and technology
 to that program.
 
-It happens Liquid War 5 is still the de facto best implementation
-around, usually available for major Linux distros, and Windows or
-Mac binaries usually work. Your mileage may vary, I'm definitely
-not actively developping this, however I'm still experimenting on new
-Liquid War ideas, I even have a `liquidwar7` folder somewhere on
-my laptop where I'm hacking random things.
+In December 2026, [Liquid War 7](https://ufoot.org/liquidwar/v7) was
+released, as a beta version. It is playable, and this is where
+most of my efforts go now.
+
+Liquid War 5 is still around, usually available for major Linux
+distros, and Windows or Mac binaries usually work. Your mileage may
+vary, I'm definitely not actively developping this. It may get a bit
+of maintenance now and then, but no more.
 
 My overall advice would be to use this game and have fun with it,
-but if you want to hack around, there might be better things to
-do than touching this old and dusty code base. Please
+but if you want to hack around, have a look at the
+[Liquid War 7 source code](https://gitlab.com/liberecofr/liquidwar7)
+rather than touching this old and dusty code base. Please
 [contact me](mailto:ufoot@ufoot.org) if you want to know more.
 
 Install
@@ -70,7 +78,7 @@ License
 -------
 
 Liquid War is a multiplayer wargame.
-Copyright (C) 1998-2025 Christian Mauduit (ufoot@ufoot.org)
+Copyright (C) 1998-2026 Christian Mauduit (ufoot@ufoot.org)
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License

@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -314,10 +314,10 @@ load_default_options (void)
   CONFIG_USE_DEFAULT_TEXTURE = 1;
 
   /*
-   * TBH I'm really questionning myself wether I should advertise
-   * for LW6 at this stage. Given the fact, very likely, if I push
-   * something strong, it might be called Liquid War 7. Even numbers
-   * are cursed in the LW series.
+   * The message advertises for Liquid War 7 (it used to be for
+   * Liquid War 6, hence the names, kept so that existing config
+   * files still work). Skipped by default. Even numbers are
+   * cursed in the LW series.
    */
   CONFIG_LW6_ADVERTISING_SKIP = 1;
   CONFIG_LW6_ADVERTISING_DONE = 0;

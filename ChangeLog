@@ -1,3 +1,8 @@
+2026-12-31  Christian Mauduit (ufoot@ufoot.org)
+
+	* Mention Liquid War 7, the latest version, in the game
+	(About, -h) and in the docs.
+
 2026-12-23  Christian Mauduit (ufoot@ufoot.org)
 
 	* Security & stability audit, fixed many potential crashes.

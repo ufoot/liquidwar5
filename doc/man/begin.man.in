@@ -6,6 +6,9 @@ liquidwar [-vh]
 .SH DESCRIPTION
 Liquid War is a multiplayer wargame. Its rules are
 very simple but yet original.
+.br
+This is Liquid War 5. The latest version is Liquid War 7, see
+.B https://ufoot.org/liquidwar/v7
 .SH OPTIONS
 .TP 3 
 .B \-v

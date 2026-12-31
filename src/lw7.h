@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -43,67 +43,26 @@
 /*****************************************************************************/
 
 /********************************************************************/
-/* nom           : lw6.c                                            */
+/* nom           : lw7.h                                            */
 /* contenu       : advertising for Liquid War 6                     */
 /* date de modif : 2010                                             */
 /********************************************************************/
+
+#ifndef LIQUID_WAR_INCLUDE_LW7
+#define LIQUID_WAR_INCLUDE_LW7
 
 /*==================================================================*/
 /* includes                                                         */
 /*==================================================================*/
 
-#include <string.h>
-
-#include "back.h"
-#include "dialog.h"
-#include "help.h"
-#include "menu.h"
-#include "lw6.h"
-#include "options.h"
-#include "play.h"
-#include "error.h"
-#include "about.h"
-#include "lang.h"
-#include "log.h"
-
 /*==================================================================*/
-/* fonctions                                                        */
+/* variables globales                                               */
 /*==================================================================*/
 
-/*------------------------------------------------------------------*/
-int
-lw6_advertise_menu (int fade_in)
-{
-  int ret = 0;
-  DIALOG d[3];
+/*==================================================================*/
+/* fonctions globales                                               */
+/*==================================================================*/
 
-  memset (d, 0, sizeof (d));
+int lw7_advertise_menu (int fade_in);
 
-  display_back_image ();
-
-  if (fade_in)
-    {
-      my_fade_in ();
-    }
-
-  d[2].proc = NULL;
-  standard_button (d, 0, 0, 1, 1);
-  standard_button (d + 1, 0, 9, 1, 10);
-
-  d[0].proc = my_textbox_proc;
-  d[0].d2 = 0;
-  d[0].key = 0;
-  d[0].flags = 0;
-  d[0].x = MENU_W_SPACE / 2;
-  d[0].y = (MENU_H_SPACE * 3) / 2 + MENU_H_STANDARD * 2;
-  d[0].w = MENU_VIRTUAL_W - MENU_W_SPACE;
-  d[0].h = (MENU_H_SPACE * 6) + MENU_H_STANDARD * 7;
-  menu_real_coord (d);
-
-  d[0].dp = lw_lang_string (LW_LANG_STRING_LW6_INFO);
-  d[1].dp = lw_lang_string (LW_LANG_STRING_LW6_OK);
-
-  ret = (my_do_dialog (d, 0) == 1) ? 1 : 0;
-
-  return ret;
-}
+#endif

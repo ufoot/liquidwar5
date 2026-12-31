@@ -124,7 +124,7 @@ OBJ_NAMES = \
 	language \
 	level \
 	logcli \
-	lw6 \
+	lw7 \
 	main \
 	map \
 	maptex \
