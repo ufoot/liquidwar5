@@ -8,6 +8,11 @@
 	* Fixed configure.ac for recent autoconf versions, updated
 	config.sub.
 
+	* Windows package does not require libgcc_s_dw2-1.dll any more.
+
+	* Source, Windows and DOS packages are now built by the CI, and
+	attached to the GitHub release.
+
 2026-12-25  Christian Mauduit (ufoot@ufoot.org)
 
 	* The metaserver is now liquidwar7meta, shared with Liquid
