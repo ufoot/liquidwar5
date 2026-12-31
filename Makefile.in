@@ -292,7 +292,11 @@ dist: package_source
 
 package_source: $(PACKAGE_SOURCE_TARGZ)
 
-$(PACKAGE_SOURCE_TARGZ):
+# always rebuild the tarball, else a stale one could be shipped
+.PHONY: FORCE
+FORCE:
+
+$(PACKAGE_SOURCE_TARGZ): FORCE
 	@echo "Creating temporary directory."
 	@rm -rf $(PACKAGE_TMP)
 	@install -d $(PACKAGE_TMP)/$(PACKAGE_SOURCE_DIR)
@@ -301,7 +305,7 @@ $(PACKAGE_SOURCE_TARGZ):
 	@echo "Cleaning up."
 	@$(GMAKE) -C $(PACKAGE_TMP)/$(PACKAGE_SOURCE_DIR) packageclean
 	@touch $(PACKAGE_TMP)/$(PACKAGE_SOURCE_DIR)/.cvsignore
-	@find $(PACKAGE_TMP)/$(PACKAGE_SOURCE_DIR) -name .cvsignore -o -name CVS -o -name .arch-ids -o -name "{arch}" -o -name ".git" -o -name ".gitignore" | xargs rm -rf
+	@find $(PACKAGE_TMP)/$(PACKAGE_SOURCE_DIR) -name .cvsignore -o -name CVS -o -name .arch-ids -o -name "{arch}" -o -name ".git" -o -name ".gitignore" -o -name ".claude" -o -name "__pycache__" | xargs rm -rf
 	@cd $(PACKAGE_TMP)/$(PACKAGE_SOURCE_DIR)
 	@echo "Creating tarball."
 	@cd $(PACKAGE_TMP) && tar cf $(PACKAGE_SOURCE_TAR) $(PACKAGE_SOURCE_DIR)

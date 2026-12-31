@@ -205,15 +205,17 @@ load_default_options (void)
   CONFIG_GFX_GAME = 2;
   CONFIG_GFX_MENU = 2;
 #endif
-#ifdef UNIX
+#ifdef DOS
+  CONFIG_FULLSCREEN = 1;
+#else
   /*
    * Under UNIX/X11, we default to windowed mode since
    * fullscreen modes under Xfree86 can be unconfigured and/or
-   * buggy depending on window manager and other stuff
+   * buggy depending on window manager and other stuff.
+   * Same under Windows, on recent versions the 8-bit fullscreen
+   * DirectDraw modes can end up with a black screen.
    */
   CONFIG_FULLSCREEN = 0;
-#else
-  CONFIG_FULLSCREEN = 1;
 #endif
   CONFIG_VIEWPORT_SIZE = 6;
 
