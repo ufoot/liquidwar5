@@ -10,8 +10,9 @@
 
 	* Windows package does not require libgcc_s_dw2-1.dll any more.
 
-	* Windows version now starts in windowed mode by default,
-	fullscreen could give a black screen on recent Windows.
+	* Windows version now starts in windowed mode by default, and
+	uses GDI to refresh its window, to avoid black screens on
+	recent Windows.
 
 	* Source, Windows and DOS packages are now built by the CI, and
 	attached to the GitHub release.

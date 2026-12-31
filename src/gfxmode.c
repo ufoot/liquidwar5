@@ -189,6 +189,17 @@ try_one_mode (int res, int flip, int fullscreen)
   if (flip)
     log_print_str (", page flipping enabled");
 
+#ifdef WIN32
+  /*
+   * By default, Allegro's windowed driver converts our 8-bit graphics
+   * by writing directly to the primary DirectDraw surface. Recent
+   * versions of Windows, with desktop composition always on, may never
+   * show this, and the window remains black. With this option Allegro
+   * uses regular GDI blits instead.
+   */
+  set_config_string ("graphics", "disable_direct_updating", "yes");
+#endif
+
   if (fullscreen)
     ret = set_gfx_mode (GFX_MODE_TYPE_FULLSCREEN[res], w1, h1, w2, h2);
   else
