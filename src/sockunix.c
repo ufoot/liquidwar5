@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -282,6 +282,15 @@ lw_sock_connect (int *sock, char *ip, int port)
                 }
             }
         }
+    }
+
+  if (!result && (*sock) >= 0)
+    {
+      /*
+       * Don't leak the file descriptor when the connection fails
+       */
+      close (*sock);
+      (*sock) = -1;
     }
 
   return result;

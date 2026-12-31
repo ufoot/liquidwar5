@@ -83,12 +83,12 @@ How many teams will connect to this server?
       </text>
       <code>
 Use "-2" to get rid of this question.
-Register on "www.ufoot.org/metaserver/" (y/n)?
+Register on "ufoot.org:8053/" (y/n)?
       </code>
       <text>
 	Now if we answer "y", then the server will automatically contact
 	the "meta-server" and it will be listed on
-	"https://ufoot.org/liquidwar/v5/metaserver.php"
+	"https://ufoot.org/metaserver/"
       </text>
       <text>
 	This can be convenient for people who want to find other gamers to
@@ -233,16 +233,6 @@ Use "-private" to get rid of this question.
 docker pull ufoot/liquidwar-server
 docker run -p 8035:8035 ufoot/liquidwar-server
       </code>
-      <text>
-	Additionnally, images are provided to run the metaserver, which
-	is responsible for registering and listing all running games.
-	While there's no real reason to run your own since one should permanently
-	be available on ufoot.org, it's quite straightforward to run your own:
-      </text>
-      <code>
-docker pull ufoot/liquidwar-metaserver
-docker run -p 8053:8053 ufoot/liquidwar-metaserver
-      </code>
     </part>
   </chap>
 
@@ -254,16 +244,22 @@ docker run -p 8053:8053 ufoot/liquidwar-metaserver
 	so that client can get a list of available servers.
       </text>
       <text>
-	It's written in PHP and is _very_ basic but I believe it's
-	enough for what has to be done: maintain a list of running
-	servers.
+	It used to be a set of PHP scripts shipped with Liquid War 5.
+	It is now "liquidwar7meta", a small program written in Rust,
+	shared with Liquid War 7, which lists both games. Its source
+	code is in the Liquid War 7 repository
+	"https://gitlab.com/liberecofr/liquidwar7" (rust/liquidwar7meta),
+	so you might run such a server yourself if you want to. It keeps
+	the same protocol, so any Liquid War 5 release can use it.
+	By default, servers register themselves on
+	"ufoot.org:8053/", and are listed on
+	"https://ufoot.org/metaserver/"
       </text>
       <text>
-	The source code for the meta-server is included in the
-	source package of Liquid War, so you might run such a server
-	yourself if you want to. However, by default, servers will
-	register themselves on my web site, and will be listed on
-	"https://ufoot.org/liquidwar/v5/metaserver.php"
+	A registered server is listed only once the meta-server could
+	connect to it and got an answer to a "PING": a server nobody can
+	reach is not shown. Its page on the meta-server tells why
+	(host unreachable, connect timeout, connection refused, ping failed).
       </text>
     </part>
     <part title="How to register a server">
@@ -271,7 +267,7 @@ docker run -p 8053:8053 ufoot/liquidwar-metaserver
 	Launch the server, and when you get the question:
       </text>
       <code>
-Register on "www.ufoot.org/metaserver/" (y/n)?
+Register on "ufoot.org:8053/" (y/n)?
       </code>
       <text>
 	answer "y".
@@ -281,7 +277,8 @@ Register on "www.ufoot.org/metaserver/" (y/n)?
 	might be unable to register itself. Clients might also have
 	problems to connect themselves on your server if there's a
 	machine which does NAT (Network Address Translation) between
-	you and the meta-server.
+	you and the meta-server: forward the server's port (8035 by
+	default) on your router, or the meta-server won't list it.
       </text>
     </part>
     <part title="How to find a server">
@@ -314,9 +311,7 @@ Register on "www.ufoot.org/metaserver/" (y/n)?
       </text>
       <text>
 	Note that you can also get the list of available servers
-	from "https://ufoot.org/liquidwar/v5/metaserver.php"
-	There you'll also find a little chat-box which will allow
-	you to send exchange messages with other players.
+	from "https://ufoot.org/metaserver/"
       </text>
     </part>
   </chap>

@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -180,38 +180,38 @@ lw_netconf_recv (int *sock, LW_NETCONF * config)
 
   memset (config, 0, sizeof (LW_NETCONF));
 
-  if (lw_sock_recv_str (sock, buffer))
+  if (lw_sock_recv_str (sock, buffer) > 0)
     {
       config->cursor_increase_speed = atoi (buffer);
-      if (lw_sock_recv_str (sock, buffer))
+      if (lw_sock_recv_str (sock, buffer) > 0)
         {
           config->fighter_attack = atoi (buffer);
-          if (lw_sock_recv_str (sock, buffer))
+          if (lw_sock_recv_str (sock, buffer) > 0)
             {
               config->fighter_defense = atoi (buffer);
-              if (lw_sock_recv_str (sock, buffer))
+              if (lw_sock_recv_str (sock, buffer) > 0)
                 {
                   config->fighter_new_health = atoi (buffer);
-                  if (lw_sock_recv_str (sock, buffer))
+                  if (lw_sock_recv_str (sock, buffer) > 0)
                     {
                       config->number_influence = atoi (buffer);
-                      if (lw_sock_recv_str (sock, buffer))
+                      if (lw_sock_recv_str (sock, buffer) > 0)
                         {
                           config->fighter_number = atoi (buffer);
-                          if (lw_sock_recv_str (sock, buffer))
+                          if (lw_sock_recv_str (sock, buffer) > 0)
                             {
                               config->game_time = atoi (buffer);
-                              if (lw_sock_recv_str (sock, buffer))
+                              if (lw_sock_recv_str (sock, buffer) > 0)
                                 {
                                   config->cpu_advantage = atoi (buffer);
-                                  if (lw_sock_recv_str (sock, buffer))
+                                  if (lw_sock_recv_str (sock, buffer) > 0)
                                     {
                                       config->cpu_vs_human = atoi (buffer);
-                                      if (lw_sock_recv_str (sock, buffer))
+                                      if (lw_sock_recv_str (sock, buffer) > 0)
                                         {
                                           config->asm_algorithm =
                                             atoi (buffer);
-                                          if (lw_sock_recv_str (sock, buffer))
+                                          if (lw_sock_recv_str (sock, buffer) > 0)
                                             {
                                               config->min_map_res =
                                                 atoi (buffer);

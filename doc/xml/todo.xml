@@ -29,14 +29,26 @@
     <text>
       Let's be clear: no new features in Liquid War 5.
       It's bloated, complicated, old, uninteresting to hack.
-      All new features should be found in Liquid War 6.
+      All new features should be found in Liquid War 7.
+    </text>
+  </chap>
+
+  <chap title="Liquid War 7">
+    <text>
+      Liquid War 7 is the latest version, a complete rewrite, first
+      released in December 2026 as a beta version. It is playable, and this
+      is where new things happen. See
+      "https://ufoot.org/liquidwar/v7"
+      to play or download it, and
+      "https://gitlab.com/liberecofr/liquidwar7"
+      for its source code.
     </text>
   </chap>
 
   <chap title="Liquid War 6">
     <text>
-      Since summer 2005, Liquid War 6, a complete rewrite of Liquid War,
-      is on its way. See
+      Liquid War 6, started in summer 2005, is another rewrite,
+      part of the GNU project. See
       "http://www.gnu.org/software/liquidwar6/" or
       "https://ufoot.org/liquidwar/v6"
       for more informations.

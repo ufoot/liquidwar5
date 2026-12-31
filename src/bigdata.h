@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -55,7 +55,7 @@
 /* includes                                                         */
 /*==================================================================*/
 
-#include "bigdata.h"
+#include <stddef.h>
 
 /*==================================================================*/
 /* variables globales                                               */
@@ -67,8 +67,8 @@
 
 void *malloc_big_data (void);
 void reset_big_data (void);
-void *malloc_in_big_data_bottom (int size);
-void *malloc_in_big_data_top (int size);
+void *malloc_in_big_data_bottom (size_t size);
+void *malloc_in_big_data_top (size_t size);
 void free_last_big_data_bottom (void);
 void free_last_big_data_top (void);
 int check_free_memory (void);

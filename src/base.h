@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -75,7 +75,7 @@
 #define DIR_NNW 11
 
 #define LW_PROGRAM               "liquidwar"
-#define LW_VERSION               "5.6.5"
+#define LW_VERSION               "5.6.7"
 
 #define NAME_SIZE 10
 #define PASSWORD_SIZE 20

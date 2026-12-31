@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -290,7 +290,11 @@ lw_texture_archive_raw (const char *filename)
     {
       w = bmp->w;
       h = bmp->h;
-      if (w > 0 && h > 0)
+      /*
+       * Width and height are stored as shorts in the raw texture
+       * header, refuse anything larger.
+       */
+      if (w > 0 && h > 0 && w <= 32767 && h <= 32767)
         {
           temp = malloc (size =
                          2 * sizeof (short)

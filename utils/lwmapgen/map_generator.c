@@ -74,6 +74,11 @@ map_generator (char *filename, int size, int grid_size, int func_id)
   map.height = map_size[size][1];
 
   map.map = create_bitmap_ex (8, map.width, map.height);
+  if (map.map == NULL)
+    {
+      fprintf (stderr, "fatal error: can't create map bitmap.\n");
+      exit (EXIT_FAILURE);
+    }
 
   if (grid_size == RANDOM_MAP_GRID_SIZE)
     grid_size = rand_num (MIN_MAP_GRID_SIZE, MAX_MAP_GRID_SIZE - 1);

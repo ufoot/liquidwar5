@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -154,8 +154,18 @@ log_print_str (char *str)
 {
   if (LW_LOG_FILE)
     {
+      unsigned char c;
+
       display_date_and_time ();
-      fprintf (LW_LOG_FILE, "%s", str);
+      /*
+       * Strings may come from the network, so control characters
+       * (terminal escape sequences...) are replaced by '?'.
+       */
+      while ((c = (unsigned char) *(str++)) != '\0')
+        {
+          fputc ((c < 32 && c != '\n' && c != '\t') || c == 127 ? '?' : c,
+                 LW_LOG_FILE);
+        }
     }
 }
 

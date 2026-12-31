@@ -22,7 +22,7 @@
 
 /*****************************************************************************/
 /* Liquid War is a multiplayer wargame                                       */
-/* Copyright (C) 1998-2025 Christian Mauduit                                 */
+/* Copyright (C) 1998-2026 Christian Mauduit                                 */
 /*                                                                           */
 /* This program is free software; you can redistribute it and/or modify      */
 /* it under the terms of the GNU General Public License as published by      */
@@ -64,7 +64,7 @@
 #include "init.h"
 #include "log.h"
 #include "menu.h"
-#include "lw6.h"
+#include "lw7.h"
 #include "parser.h"
 #include "sound.h"
 #include "startup.h"
@@ -153,7 +153,7 @@ main (int argc, char **argv)
         }
       else
         {
-          CONFIG_LW6_ADVERTISING_DONE = lw6_advertise_menu (1);
+          CONFIG_LW6_ADVERTISING_DONE = lw7_advertise_menu (1);
           main_menu (0);
         }
 

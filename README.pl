@@ -4,6 +4,9 @@ You control an army of liquid and have to try and eat your
 opponents. A single player mode is available, but the game is
 definitely designed to be multiplayer, and has network support.
 
+This is Liquid War 5. The latest version is Liquid War 7:
+https://ufoot.org/liquidwar/v7
+
 Liquid War homepage : https://ufoot.org/liquidwar/v5
 Contact author      : ufoot@ufoot.org
 
@@ -20,7 +23,7 @@ U-Foot
 ----------------- L E G A L     I N F O R M A T I O N ----------------
 
 Liquid War jest wojenną grą multiplayer.
-Copyright (C) 1998-2025 Christian Mauduit (ufoot@ufoot.org)
+Copyright (C) 1998-2026 Christian Mauduit (ufoot@ufoot.org)
 
 Niniejszy program jest wolnym oprogramowaniem; możesz go 
 rozprowadzać dalej i/lub modyfikować na warunkach Powszechnej

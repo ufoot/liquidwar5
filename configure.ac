@@ -1,5 +1,5 @@
 # Liquid War is a multiplayer wargame
-# Copyright (C) 1998-2025 Christian Mauduit
+# Copyright (C) 1998-2026 Christian Mauduit
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -20,7 +20,7 @@
 
 dnl Process this file with autoconf to produce a configure script.
 
-AC_INIT()
+AC_INIT
 
 AC_PROG_CC
 
@@ -520,7 +520,7 @@ AC_SUBST(VERSION_WIN32)
 
 
 dnl Create the files for good
-AC_OUTPUT( \
+AC_CONFIG_FILES([\
 	   Makefile \
 	   src/Makefile \
 	   src/Makefile.dep \
@@ -546,8 +546,8 @@ AC_OUTPUT( \
 	   misc/liquidwar.nsi \
 	   misc/docker/Dockerfile-build \
 	   misc/docker/Dockerfile-server \
-	   misc/docker/Dockerfile-metaserver \
-	   liquidwar.spec)
+	   liquidwar.spec])
+AC_OUTPUT
 
 dnl Change the liquidward attribute
 chmod 755 misc/liquidward
