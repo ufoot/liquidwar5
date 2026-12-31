@@ -1,7 +1,19 @@
 2026-12-31  Christian Mauduit (ufoot@ufoot.org)
 
+	* Released 5.6.7.
+
 	* Mention Liquid War 7, the latest version, in the game
 	(About, -h) and in the docs.
+
+	* Fixed configure.ac for recent autoconf versions, updated
+	config.sub.
+
+2026-12-25  Christian Mauduit (ufoot@ufoot.org)
+
+	* The metaserver is now liquidwar7meta, shared with Liquid
+	War 7. Removed the old PHP one.
+
+	* Default metaserver address is now ufoot.org:8053.
 
 2026-12-23  Christian Mauduit (ufoot@ufoot.org)
 
